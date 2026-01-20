@@ -1,4 +1,21 @@
 spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          provider: keycloak
+          client-id: nurblog
+          client-secret: M2e9y4OtT6xzFRE2j7jNZxRK6pjzaZ4H
+          client-name: nurblog
+          authorization-grant-type: authorization_code
+          scope: openid, profile, email
+        provider:
+          keycloak:
+            issuer-uri: ${KC_JWT_ISSUER_URI:http://localhost:7080/realms/nurblog}
+            token-uri: ${KC_JWT_ISSUER_URI:http://localhost:7080/realms/nurblog/protocol/openid-connect/token}
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_JWT_ISSUER_URI:http://localhost:7080/realms/nurblog}
   application:
     name: "nurblog"
   datasource:
@@ -18,3 +35,9 @@ management:
   endpoint:
     health:
       show-details: always
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

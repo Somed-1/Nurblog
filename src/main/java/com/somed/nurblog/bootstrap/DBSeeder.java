@@ -1,17 +1,16 @@
 package com.somed.nurblog.bootstrap;
 
 import com.somed.nurblog.entity.Post;
-import com.somed.nurblog.entity.Role;
 import com.somed.nurblog.entity.Tag;
 import com.somed.nurblog.entity.User;
 import com.somed.nurblog.repository.PostRepository;
-import com.somed.nurblog.repository.RoleRepository;
 import com.somed.nurblog.repository.TagRepository;
 import com.somed.nurblog.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.Set;
 
 @Component
@@ -19,36 +18,28 @@ import java.util.Set;
 public class DBSeeder implements CommandLineRunner {
 
     private final UserRepository userRepository;
-    private final RoleRepository roleRepository;
     private final PostRepository postRepository;
     private final TagRepository tagRepository;
 
     @Override
     public void run(String... args) {
-        Role userRole = new Role(null, "USER");
-        roleRepository.save(userRole);
-        Role adminRole = new Role(null, "ADMIN");
-        roleRepository.save(adminRole);
 
         User admin = new User();
-        admin.setUsername("admin");
-        admin.setPassword("password");
-        admin.setEmail("example@gmail.com");
-        admin.setRoles(Set.of(userRole, adminRole));
+        admin.setKeycloakId("id1");
+        admin.setProfileImageUrl("/image");
+        admin.setCreatedAt(LocalDateTime.now());
         userRepository.save(admin);
 
         User somed = new User();
-        somed.setUsername("somed");
-        somed.setPassword("somed_password");
-        somed.setEmail("somed@gmail.com");
-        somed.setRoles(Set.of(userRole));
+        somed.setKeycloakId("id2");
+        somed.setProfileImageUrl("/image");
+        somed.setCreatedAt(LocalDateTime.now());
         userRepository.save(somed);
 
         User rush = new User();
-        rush.setUsername("rush");
-        rush.setPassword("rush_password");
-        rush.setEmail("rush@gmail.com");
-        rush.setRoles(Set.of(userRole));
+        rush.setKeycloakId("id3");
+        rush.setProfileImageUrl("/image");
+        rush.setCreatedAt(LocalDateTime.now());
         userRepository.save(rush);
 
         Tag tagProgramming = new Tag();
